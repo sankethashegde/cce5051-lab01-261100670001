@@ -1,4 +1,4 @@
-# Lab 01 · Advanced Git: Summary
+nano LAB01-SUMMARY.md# Lab 01 · Advanced Git: Summary
 
 <!--
 How to fill this in
@@ -10,7 +10,7 @@ How to fill this in
 - **Name:** sankethashegde
 - **ID:** 261100670001
 - **Repository:** https://github.com/sankethashegde/cce5051-lab01-261100670001  <!-- e.g. https://github.com/<user>/cce5051-lab01-<id> -->
-- **Final commit:** 961214f05c17d744be5a8e2a81a39748be37d0a5  <!-- `git log -1 --format=%H` of your last commit -->
+- **Final commit:** b908751461373d7f614c61aeedafbb331620ec8c  <!-- `git log -1 --format=%H` of your last commit -->
 - **Git version:** git version 2.56.0 <!-- `git --version` on the lab machine -->
 
 ---
@@ -20,12 +20,21 @@ How to fill this in
 **Conflicted `team.md` (with diff3 markers):**
 
 ```text
-TODO
+# Team
+
+<<<<<<< HEAD
+Lead: Ravi
+||||||| 55b4495
+Lead: TBD
+=======
+Lead: Asha
+>>>>>>> feature/lead
+Repo: cce5051
 ```
 
-**What base / ours / theirs represented here:** TODO
+**What base / ours / theirs represented here:** The base represents the original common version of the file, where the lead was TBD. Ours represents the version in the main branch, where the lead was changed to Ravi. Theirs represents the incoming feature/lead branch, where the lead was changed to Asha. Git produced a conflict because both branches modified the same line differently.
 
-**What `git merge --abort` restored and why it was safe:** TODO
+**What `git merge --abort` restored and why it was safe:** The git merge --abort command restored the repository to the state before the merge attempt. The main branch still pointed to the Ravi commit, and the feature/lead branch still pointed to the Asha commit. It was safe because the merge had not been committed, so Git could discard the unfinished merge operation without losing either branch's commits.
 
 ## Exercise 2 · Multi-file conflicts
 
@@ -211,8 +220,8 @@ TODO
 
 ## Declaration
 
-- **AI assistance used:** <yes/no>  <!-- replace with yes or no -->
-- **If yes, which tool and for what:** TODO  <!-- write "n/a" if no -->
+- **AI assistance used:** yes  <!-- replace with yes or no -->
+- **If yes, which tool and for what:** ChatGPT was used to understand Git concepts, explain commands, and troubleshoot setup issues.  <!-- write "n/a" if no -->
 
 I confirm that all command output above was produced in my own terminal, and the explanations are
 my own.
